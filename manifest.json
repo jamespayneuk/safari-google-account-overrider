@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Personal Google Default",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Opens Google Search, Gmail, Drive and other Google services on your personal account, even when your work account is signed in first.",
   "permissions": [
     "storage"

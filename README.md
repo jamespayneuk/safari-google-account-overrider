@@ -6,8 +6,8 @@ account, even when your work account is Google's default in Safari.
 ## How it works
 
 When a Google page starts loading without an account chosen, the extension
-reloads it with `?authuser=you@gmail.com`, which tells Google which signed-in
-account to use.
+reloads it with `?authuser=1` (your personal account's number), which tells
+Google which signed-in account to use.
 
 - **Search** always uses your personal account (unless the URL already has `authuser`).
 - **Other services** are redirected only when you arrive from outside Google
@@ -54,16 +54,24 @@ Replace `yourname` with anything unique to you. Xcode opens the new project.
    when prompted). Without this, the redirect can't run.
 
 ### 5. Set it up
-Click the extension's toolbar icon, enter your personal Gmail address and choose
-which services to switch. Changes save instantly.
+Click the extension's toolbar icon and enter your personal account's **number**:
+open Gmail on your personal account and look in the address bar for `/u/N/`
+(for example `mail.google.com/mail/u/1/`). Enter that `N`. Then choose which
+services to switch. Changes save instantly.
+
+You can enter your email address instead, but Google Search ignores it, so
+the number is recommended. If you ever sign out of every Google account and
+sign back in, the numbers can change. Check Gmail's `/u/N/` again if things
+stop working.
 
 ## Troubleshooting: still on the work account?
 1. **Website access.** Safari → Settings → Extensions → Personal Google Default →
    **Edit Websites…** → set google.com, google.co.uk and the other Google sites
    (or "Other websites") to **Allow**. If they're set to "Ask", the extension
    never runs.
-2. **Check the address bar after a search.** If it contains `authuser=`, the
-   extension worked and the problem is the next point. If not, it isn't running:
+2. **Check the address bar after a search.** If it contains `authuser=` with
+   your email, switch the setting to your account number (see Set it up).
+   If it contains a number but the wrong account, check the number. If not, it isn't running:
    recheck step 1, and after rebuilding in Xcode, quit and reopen Safari.
 3. **Personal account signed in?** Click your profile picture on google.com.
    Your personal account must be listed. If it isn't, use "Add another account".

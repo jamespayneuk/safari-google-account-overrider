@@ -32,7 +32,7 @@ header { display: flex; align-items: center; justify-content: space-between; mar
 h1 { font-size: 15px; font-weight: 600; margin: 0; }
 h2 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 18px 0 6px; }
 .field-label { display: block; font-weight: 600; margin-bottom: 6px; }
-input[type="email"] {
+#email {
   width: 100%;
   padding: 8px 10px;
   border: 1px solid var(--line);
@@ -41,8 +41,9 @@ input[type="email"] {
   color: var(--fg);
   font: inherit;
 }
-input[type="email"]:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-input[type="email"].invalid { outline: 2px solid #d93025; }
+#email:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+#email.invalid { outline: 2px solid #d93025; }
+code { font: 12px ui-monospace, Menlo, monospace; }
 .hint { color: var(--muted); font-size: 12px; margin: 6px 0 0; }
 ul { list-style: none; margin: 0; padding: 0; }
 li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }

@@ -11,7 +11,7 @@ function showStatus(text) {
 async function save() {
   await browser.storage.local.set(settings);
   document.body.classList.toggle("disabled", !settings.enabled);
-  showStatus(settings.email ? "Saved" : "Saved. Add your email to start redirecting.");
+  showStatus(settings.email ? "Saved" : "Saved. Add your account number to start redirecting.");
 }
 
 function renderServices() {
@@ -62,10 +62,10 @@ async function init() {
   email.value = settings.email;
   email.addEventListener("change", () => {
     const value = email.value.trim();
-    const valid = value === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    const valid = value === "" || /^\d{1,2}$/.test(value) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
     email.classList.toggle("invalid", !valid);
     if (!valid) {
-      showStatus("That doesn't look like an email address.");
+      showStatus("Enter a number like 1, or an email address.");
       return;
     }
     settings.email = value;
