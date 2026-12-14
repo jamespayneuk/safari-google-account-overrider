@@ -57,6 +57,20 @@ Replace `yourname` with anything unique to you. Xcode opens the new project.
 Click the extension's toolbar icon, enter your personal Gmail address and choose
 which services to switch. Changes save instantly.
 
+## Troubleshooting: still on the work account?
+1. **Website access.** Safari → Settings → Extensions → Personal Google Default →
+   **Edit Websites…** → set google.com, google.co.uk and the other Google sites
+   (or "Other websites") to **Allow**. If they're set to "Ask", the extension
+   never runs.
+2. **Check the address bar after a search.** If it contains `authuser=`, the
+   extension worked and the problem is the next point. If not, it isn't running:
+   recheck step 1, and after rebuilding in Xcode, quit and reopen Safari.
+3. **Personal account signed in?** Click your profile picture on google.com.
+   Your personal account must be listed. If it isn't, use "Add another account".
+4. **Address-bar suggestions.** Picking a Google suggestion while you type
+   still goes through google.com/search, so it's covered. A "Top Hit" that
+   opens a website directly skips Google, which is expected.
+
 ## Tips
 - Keep **Google** as Safari's search engine (Settings → Search).
 - To search on your work account for one search, add `&authuser=0` to the URL,

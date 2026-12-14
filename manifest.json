@@ -1,9 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Personal Google Default",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Opens Google Search, Gmail, Drive and other Google services on your personal account, even when your work account is signed in first.",
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "host_permissions": [
     "*://www.google.com/*",
     "*://www.google.co.uk/*",
@@ -17,10 +19,8 @@
   "content_scripts": [
     {
       "matches": [
-        "*://www.google.com/search*",
-        "*://www.google.co.uk/search*",
-        "*://www.google.com/maps*",
-        "*://www.google.co.uk/maps*",
+        "*://www.google.com/*",
+        "*://www.google.co.uk/*",
         "*://mail.google.com/*",
         "*://drive.google.com/*",
         "*://docs.google.com/*",
@@ -28,7 +28,10 @@
         "*://photos.google.com/*",
         "*://www.youtube.com/*"
       ],
-      "js": ["services.js", "content.js"],
+      "js": [
+        "services.js",
+        "content.js"
+      ],
       "run_at": "document_start",
       "all_frames": false
     }

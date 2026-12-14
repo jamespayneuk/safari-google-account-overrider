@@ -5,12 +5,13 @@ const PGD_SERVICES = [
   {
     id: "search",
     name: "Google Search",
-    description: "Searches from the Safari address bar",
+    description: "google.com and searches from the Safari address bar",
     defaultOn: true,
     // Search is always forced to the personal account, even when you search
     // again from Google's own search box.
     always: true,
-    matches: (u) => isGoogleHost(u.hostname) && u.pathname === "/search",
+    matches: (u) =>
+      isGoogleHost(u.hostname) && ["/", "/search", "/webhp"].includes(u.pathname),
   },
   {
     id: "gmail",
