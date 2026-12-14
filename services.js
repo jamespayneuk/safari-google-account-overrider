@@ -8,8 +8,7 @@ const PGD_SERVICES = [
     description: "google.com and searches from the Safari address bar",
     defaultOn: true,
     // Search is always forced to the personal account, even when you search
-    // again from Google's own search box.
-    always: true,
+    // again from Google's own search box (handled specially in pgdDecide).
     matches: (u) =>
       isGoogleHost(u.hostname) && ["/", "/search", "/webhp"].includes(u.pathname),
   },
@@ -95,17 +94,24 @@ function pgdMergeSettings(stored) {
 }
 
 /**
- * Decide whether a page should be reloaded on the personal account.
- * Returns the new URL as a string, or null to leave the page alone.
+ * Decide what to do with a page as it starts loading.
+ * Returns null to leave it alone, or one of:
+ *   { kind: "redirect", url }                     reload at url
+ *   { kind: "search-via-home", homeUrl, params }  open Google's homepage on the
+ *        personal account, then type the search into Google's own search box.
+ *
+ * Why Search is different: Google Search ignores ?authuser= on a results URL
+ * typed straight into the address bar. It only switches account when the search
+ * is submitted from Google's homepage opened with ?authuser=N.
  *
  * Rules:
- *  - Do nothing if the extension is off, no email is set, or the service is toggled off.
+ *  - Do nothing if the extension is off, no account is set, or the service is toggled off.
  *  - Do nothing if the URL already chooses an account (?authuser=... or /u/1/, /u/2/ ...).
- *  - Except for Search, only redirect when you arrive from outside Google
+ *  - Except for Search, only act when you arrive from outside Google
  *    (address bar, bookmark, another site). Moving around inside Google is left
  *    alone, so you can still switch to your work account deliberately.
  */
-function pgdDecideRedirect(href, referrer, settings) {
+function pgdDecide(href, referrer, settings) {
   if (!settings || !settings.enabled || !settings.email) return null;
 
   let u;
@@ -120,10 +126,24 @@ function pgdDecideRedirect(href, referrer, settings) {
 
   if (u.searchParams.has("authuser")) return null;
 
+  if (service.id === "search") {
+    const home = new URL("/webhp", u.origin);
+    home.searchParams.set("authuser", settings.email);
+
+    if (u.pathname === "/search") {
+      if (!u.searchParams.get("q")) return null;
+      const params = [...u.searchParams.entries()];
+      return { kind: "search-via-home", homeUrl: home.toString(), params };
+    }
+    // Homepage ("/" or "/webhp"): keep any extra parameters, e.g. hl=en.
+    for (const [k, v] of u.searchParams.entries()) home.searchParams.append(k, v);
+    return { kind: "redirect", url: home.toString() };
+  }
+
   const userSegment = u.pathname.match(/\/u\/(\d+)(?=\/|$)/);
   if (userSegment && userSegment[1] !== "0") return null;
 
-  if (!service.always && referrer) {
+  if (referrer) {
     try {
       if (isGoogleOwned(new URL(referrer).hostname)) return null;
     } catch (e) {
@@ -134,9 +154,9 @@ function pgdDecideRedirect(href, referrer, settings) {
   // /u/0/ is just Google's "default account" slot: strip it so authuser takes effect.
   u.pathname = u.pathname.replace(/\/u\/0(?=\/|$)/, "") || "/";
   u.searchParams.set("authuser", settings.email);
-  return u.toString();
+  return { kind: "redirect", url: u.toString() };
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { PGD_SERVICES, pgdDefaultSettings, pgdMergeSettings, pgdDecideRedirect };
+  module.exports = { PGD_SERVICES, pgdDefaultSettings, pgdMergeSettings, pgdDecide };
 }

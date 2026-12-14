@@ -5,18 +5,23 @@ account, even when your work account is Google's default in Safari.
 
 ## How it works
 
-When a Google page starts loading without an account chosen, the extension
-reloads it with `?authuser=1` (your personal account's number), which tells
-Google which signed-in account to use.
+Google picks an account from `?authuser=N` in the address, where `N` is the
+account's number (0 = first signed in, 1 = second, ...).
 
-- **Search** always uses your personal account (unless the URL already has `authuser`).
-- **Other services** are redirected only when you arrive from outside Google
-  (address bar, bookmark, Safari's start page or another site). Moving around
-  inside Google is left alone, so you can still switch to your work account in
-  Gmail or Drive's account menu.
+- **Google Search** ignores `authuser` on a results page opened straight from
+  the address bar. It only switches account when the search is typed into
+  Google's own page. So when you search from Safari's address bar, the extension
+  quickly opens `google.com/webhp?authuser=N` (Google's homepage on your
+  personal account) and types your search into Google's search box for you.
+  You'll see the homepage flash for a moment before the results appear.
+- **Visiting google.com** goes to the homepage on your personal account.
+- **Gmail, Drive, Docs, Calendar, Maps, Photos** are reloaded with
+  `?authuser=N` added, but only when you arrive from outside Google (address
+  bar, bookmark, Safari's start page or another site). Moving around inside
+  Google is left alone, so you can still switch to your work account in Gmail
+  or Drive's account menu.
 - URLs that already pick an account (`/u/1/`, `?authuser=...`) are never touched.
-- Your personal account must be signed in in Safari. If it isn't, Google will ask
-  you to sign in.
+- Your personal account must be signed in in Safari.
 
 ## Install (one-time, about 10 minutes)
 
@@ -81,8 +86,8 @@ stop working.
 
 ## Tips
 - Keep **Google** as Safari's search engine (Settings → Search).
-- To search on your work account for one search, add `&authuser=0` to the URL,
-  or turn the Google Search toggle off.
+- To search on your work account, switch accounts with your profile picture on
+  Google's results page, or turn the Google Search toggle off.
 - If you use Safari Profiles, turn the extension on only in the profile where
   you want it.
 
